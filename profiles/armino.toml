@@ -1,0 +1,35 @@
+name = "armino"
+repository = "https://github.com/Newmota/bk_avdk_smp"
+profile_revision = 1
+submodules = false
+# The build uses git only for a version string, which Newmota overrides.
+exclude_top_level_dotfiles = true
+# Round 1: BK7257 libraries, third-party vendor SDKs with their users, and secure boot sources.
+exclude = [
+  "ap/components/bk_libs/bk7257_ap",
+  "cp/components/bk_libs/bk7257",
+  "ap/components/bk_thirdparty/agora-iot-sdk",
+  "ap/components/bk_thirdparty/asr",
+  "ap/components/bk_thirdparty/cs2p2p",
+  "ap/components/bk_thirdparty/VolcEngineRTCLite",
+  "cp/components/tfm/tfm",
+  "cp/components/tfm/tfm_mbedtls",
+  "cp/components/tfm/mcuboot",
+  "tools/env_tools/rtt_ota/rt_ota_packaging_tool.exe",
+  "ap/components/bk_asr_service",
+  "ap/components/audio_algorithm/wanson_asr",
+  "ap/components/bk_network_transfer",
+]
+require = [
+  "LICENSE",
+  "ap/components/bk_libs/bk7258_ap/libs",
+  "ap/components/bk_wifi_driver",
+  "ap/middleware/soc/bk7258_ap/bk7258_ap.defconfig",
+  "cp/components/bk_libs/bk7258/bootloader/normal_bootloader/bootloader.bin",
+  "cp/components/bk_libs/bk7258/libs/libwifi.a",
+  "cp/components/wpa_supplicant-2.10",
+  "cp/middleware/soc/bk7258/bk7258.defconfig",
+  "projects/app/partitions/bk7258",
+  "tools/build_main.mk",
+  "tools/build_tools/build_process/bk_build_package.py",
+]
